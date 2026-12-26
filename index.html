@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Question Book · Fresh Question</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="core.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#205647"/><path d="M8 10Q13 9 18 12Q23 9 28 10V25Q23 24 18 27Q13 24 8 25ZM18 12V27" fill="none" stroke="#fffbe9" stroke-width="1.9" stroke-linejoin="round"/></svg>Question Book</div>
+  <span id="save">Saved on this device</span>
+  <button type="button" id="help">How to use</button>
+</header>
+<main>
+  <aside>
+    <label for="book">Notebook</label>
+    <select id="book"><option value="sample">Algebra example</option><option value="own">My questions</option></select>
+    <div class="progress"><span id="count"></span><progress id="bar"></progress></div>
+    <nav aria-label="Questions" id="numbers"></nav>
+    <button class="wide" id="add">＋ Add a question</button>
+    <button class="wide plain" id="reset">Reset notebook</button>
+  </aside>
+  <section id="page">
+    <div class="top"><span id="tag"></span><div><button id="back" hidden></button> <button id="sum">Summarize</button></div></div>
+    <div id="thread"></div>
+    <form id="ask">
+      <label id="where" for="question"></label>
+      <textarea rows="3" id="question" required maxlength="16000"></textarea>
+      <div class="actions"><small id="mode">Copy &amp; paste mode</small><button class="primary" id="send">Add question</button></div>
+    </form>
+    <div id="notice" role="status"></div>
+    <div id="settings"></div>
+  </section>
+</main>
+<dialog id="guide"><form method="dialog"><button class="close">Close</button></form>
+<h2>Using Question Book</h2>
+<p>Choose <b>My questions</b> for a blank notebook. Pick any number. You can leave gaps and come back later.</p>
+<p>In an empty slot, type a question. In a filled slot, type a follow-up. From Q8, try <b>Explain step 2 of Q2</b>. Click the return button to get back to Q8.</p>
+<p>Use <b>Copy prompt</b> and paste it into a fresh AI chat, then save the reply here. You can also type your own answer. The algebra example includes a prepared explanation for step 2 of Q2.</p>
+<p>With a configured local server, <b>Ask AI</b> sends only this question’s thread and preferences to the OpenAI API. Usage can incur charges.</p>
+<h3>Shortcuts</h3>
+<p><b>//new Q6: …</b> starts an unused number. <b>//new</b> opens a fresh slot. <b>Q2:</b> followed by text targets Q2. <b>//sum Q2</b> gives a brief extract.</p>
+<p><b>//keep language=Hindi</b> sets a preference. Use <b>//keep remove language</b> or <b>//keep clear</b> to remove it. No secrets, please.</p>
+<p>Notes stay in this browser’s local storage. Anyone with access to this browser profile can read them. Clearing browser data deletes your notes.</p>
+</dialog>
+<dialog id="output"><form method="dialog"><button class="close">Close</button></form><h2 id="outTitle"></h2><textarea id="result" rows="10" readonly aria-label="Text to copy"></textarea><button class="primary" id="copy">Copy text</button></dialog>
+</body></html>

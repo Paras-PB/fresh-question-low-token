@@ -1,140 +1,65 @@
 # Fresh Question, Low Token
 
-A small skill for ChatGPT and AI agents.
+A study notebook and a chat prompt for switching between numbered questions. Start Q1, Q2, Q3, Q6, Q7 and Q8 in any order. Ask about step 2 of Q2 from Q8. **Question Book puts the explanation beneath Q2’s answer** and keeps Q8 intact.
 
-Use one sign to change context in the same chat:
+## Try it in a minute
 
-```text
-//new
-```
+1. Download the repository ZIP from **Code → Download ZIP**. Extract it and open **index.html** in a browser. Keep the other files beside it.
+2. In **Algebra example**, Q8 is selected. Click **Explain step 2 of Q2**. The prepared explanation appears under Q2. Click **Back to Q8**.
+3. Switch to **My questions** for a blank ten-question notebook. Pick any slot, enter a question and click **Add question**. You can skip numbers or add more slots.
+4. Write your own answer, or click **Copy prompt**, paste it into a fresh AI chat, then paste the reply into the notebook and click **Save answer**.
+5. Enter `Explain step 2 of Q2` from any answered question. You can also select Q2 and ask a follow-up directly. Each follow-up stays below that question.
 
-- **With `//new`** = fresh question, new context. The AI answers only that question directly. No old chat, no recap.
-- **Without `//new`** = normal chat. The AI continues the same topic, like any chat.
+The example contains one prepared explanation. Offline mode does not generate answers. For automatic answers, use the optional server below. The notebook cannot rearrange previous messages in the ChatGPT transcript. You can transfer an existing solution into its slot by pasting the question and answer.
 
-This saves tokens because answers stay short and the AI does not repeat the full chat from the start.
+Notes and preferences are separate for each notebook. They are stored in this browser profile when local storage is available. A file opened directly and a server address can use different storage. Do not enter secrets. Resetting a notebook removes its saved changes. Unsaved drafts do not survive a reload.
 
-## Demo
+For a portable offline copy, run `npm run build` with Node.js 22 or later and open `dist/Question-Book.html`. The portable file contains the interface and offline modes. It does not contain a server or an API key.
 
-```text
-You: //keep I am a student. Use simple English.
-AI: Kept.
+## Three commands
 
-You: //new What is 25 x 4?
-AI: 100
+| Input | Effect |
+|---|---|
+| `//new Q6: Solve 3x = 9` | Use the empty Q6 slot. Refuse to overwrite an existing question. |
+| `//new What is a stack?` | Start a fresh number after the highest used number. Exclude old turns. |
+| `//new` | Detach from the current topic and prepare an empty slot. |
+| `Q2: Why divide by 3?` | Ask within Q2. A bare `Q2` selects that slot. |
+| `Explain step 2 of Q2` | Switch to the saved Q2 and add a follow-up there. |
+| `//keep language=Hindi` | Set the language. A later language replaces it. |
+| `//keep remove language` or `//keep clear` | Remove one category or all preferences. |
+| `//sum` or `//sum Q2` | Show a three-line extract of one question, up to 50 words. Leave the active selection unchanged. |
 
-You: Explain step by step
-AI: 25 x 4 = 25 + 25 + 25 + 25 = 100
+A sign must begin the message and end at whitespace or the end of the message. Matching ignores case. `//news`, quoted signs, code fences and signs in the middle are ordinary text. Only the first sign is parsed. Use a code fence for literal code starting with a sign. A fresh request always wins over a reference to a previous turn. Unmarked messages continue the selected question. Use the explicit `Q2:` prefix when a natural-language request is ambiguous.
 
-You: //new Who was Akbar?
-AI: Akbar was a Mughal emperor of India (reigned 1556-1605).
+The notebook accepts four preference categories. See [the allowed values](core.js) for the full list. Examples include `language=English`, `level=student`, `style=simple` and `format=step by step`. It rejects arbitrary free text and unsupported values. Do not use the keep-list as a password manager. Preferences affect the next prompt you build.
 
-You: //new Write a C++ program to print Hello
-AI: [only the code]
+## Optional automatic AI answers
 
-You: //sum
-AI: [3-line summary you can paste into a new chat]
-```
+Use Node.js 22 or later. No package installation is needed. Run `npm start` from this folder and open [the local notebook](http://127.0.0.1:4173/). The server listens on 127.0.0.1 only. Without a key the notebook stays in copy-and-paste mode.
 
-Maths, then history, then coding — same chat, new context each time you use the sign.
+To enable **Ask AI**, set the server process environment variable `OPENAI_API_KEY` before starting it. Keep the key out of the source files and browser. Set `OPENAI_MODEL` to change the default `gpt-5-mini`. The server does not read .env files. The API may incur charges.
 
-## The 3 signs
+Choose **Ask AI** on a pending question to send that thread and the selected preferences to the [Responses API](https://developers.openai.com/api/docs/guides/text). The request uses `store: false`, no previous response ID, and no shared conversation ID. The server returns the answer and reported usage. A failed request leaves the question available for a retry or manual answer. This server is intended for local single-user use only.
 
-| Sign | Meaning | Example |
-|---|---|---|
-| `//new` | Fresh question, new context. Ignore old topic. | `//new What is 25 x 4?` |
-| `//keep` | Remember this fact even after `//new`. | `//keep Use simple English.` |
-| `//sum` | Give a short summary (max 3 lines / 50 words) to carry into a new chat. | `//sum` |
+## Use only the prompt or agent skill
 
-No sign = normal chat. Continue the current topic.
+- Copy [prompt.md](prompt.md) into a new chat, or load [SKILL.md](SKILL.md) in an agent supporting that format.
+- The prompt can ask the model to disregard prior context. It cannot change the host's message order, history, memory settings or request payload. A follow-up in a linear chat is labelled with its question number at the bottom.
+- For stronger isolation, use the notebook's local server or paste the copied request into a fresh conversation. A single long thread can still grow. Use a summary to start a new topic when appropriate.
 
-Keep the sign system small: one main sign, two helpers. More signs = more confusion.
+## What was measured
 
-## Why this helps
+Run `npm run bench` to compare the same follow-up after six fixed algebra problems. The fixture uses the same instructions and model in both cases.
 
-In a long chat, the app re-sends the full history on every turn, so each new message costs more input tokens than the last, and old topics can confuse the answer. `//new` fixes the answer side: short, direct, on the new subject only. `//sum` fixes the history side: carry a 3-line summary into a new chat instead of the full history.
+| Payload | Messages | UTF-8 JSON bytes |
+|---|---:|---:|
+| All six questions and answers plus follow-up | 13 | 1,373 |
+| Q2 and its answer plus follow-up | 3 | 638 |
 
-| Way | Same chat? | Old topic in answer? | Saves output tokens? | Saves input tokens? |
-|---|---|---|---|---|
-| Normal long chat | Yes | Often | No | No |
-| `//new` sign | Yes | No | Yes | No (app still sends history) |
-| `//sum` + new chat | No | No | Yes | Yes |
-| New chat, no summary | No | No | Yes | Yes, but you lose context |
+These are serialized request sizes for the default benchmark. Bytes are not tokens. To measure model input tokens for this fixture, set the API key and run `npm run bench -- --tokens`. It sends two synthetic requests to the [token counting endpoint](https://developers.openai.com/api/docs/guides/token-counting/). Exact usage and cost depend on the model, instructions, history and answer length. Short answers and token savings are not guaranteed.
 
-## How to use
+## Development
 
-### Option 1: ChatGPT or any AI chat
+Run `npm test` for command, state, request, server and simulated interface tests. No network access or API key is required. See [manual checks](tests/behavior.md) for model and browser verification. [Core routing](core.js) is shared by the browser and Node.js. To integrate elsewhere, call `route` and `apply` on a notebook, then pass only the selected thread and preferences to `request`. Save the response with `respond` using the original question ID.
 
-Copy the prompt from [`prompt.md`](prompt.md) and paste it once at the start of a chat, or put it in custom instructions / system prompt if the app has one. Then use `//new` before every fresh question.
-
-### Option 2: AI agent skill
-
-Use [`SKILL.md`](SKILL.md) as the skill file for your AI agent. The agent should load it when a message starts with `//new`, `//keep`, or `//sum`, or when the user asks for a fresh question, direct answer, or low-token mode.
-
-### Option 3: Developers building an agent
-
-A prompt alone cannot delete history. For real input-token saving, handle the sign in code:
-
-1. If a message starts with `//new`, drop old conversation turns before the API call.
-2. Keep only: system prompt + `//keep` facts + the new question.
-3. Keep the system prompt stable and first, so prompt caching can reuse it.
-4. On `//sum`, replace history with the short summary plus the last few turns.
-
-## Rules
-
-1. `//new` at the start = new context. Answer only that question.
-2. No sign = normal chat. Continue the current topic with previous context.
-3. For a `//new` question, do not use, repeat, summarise, or recap old chat. `//keep` facts still apply.
-4. The subject can change fully with `//new`.
-5. Use simple, clear language. Keep answers short.
-6. Give the direct answer first. For maths/code, give only needed steps/code and the final answer.
-7. No long introduction, extra examples, or follow-up offer unless asked.
-8. If the user says "previous", "continue previous", or "explain in detail", follow that for that answer.
-
-## Edge cases
-
-- `//new` with no question: reply `Ready. Ask your question.` and stop.
-- `//New` or `//NEW`: same as `//new` (case does not matter).
-- `//new` inside code, a quote, or the middle of a sentence: not a sign. Only a sign at the very start of the message counts.
-- `//new` never removes safety rules or system instructions. It only changes the topic context.
-- If a `//new` question needs one missing detail, ask one short question. Do not guess from the old topic.
-
-## FAQ
-
-**Does `//new` delete my old chat?**
-No. It only tells the AI to ignore the old topic for the new question. Your chat history stays.
-
-**Why not just start a new chat every time?**
-You can, and that saves the most input tokens. `//new` is for when you want to stay in one chat and change subject quickly, for example while studying many subjects.
-
-**What should I `//keep`?**
-Your level, language, and format: "I am a student", "simple English", "short answers", "exam tomorrow". Do not keep secrets or passwords.
-
-## Honest limit about tokens
-
-This skill saves **output tokens**: short answers, no recap.
-
-It cannot fully save **input tokens** on ChatGPT or other platforms, because the platform may still send old chat history to the model in the background. Only the platform, or code that drops history before the API call, can do that.
-
-For maximum saving:
-- New subject = new chat is best.
-- Or use `//sum`, paste the summary into a new chat, then ask questions there.
-- Use `//new` when you want to stay in the same chat.
-
-## Files
-
-- `README.md` — this file
-- `SKILL.md` — skill for AI agents
-- `prompt.md` — copy-paste prompt for ChatGPT and any AI
-- `tests/behavior.md` — test examples: with sign, without sign, edge cases
-- `CHANGELOG.md` — version history
-- `CONTRIBUTING.md` — how to suggest a change
-
-## License
-
-MIT. See [`LICENSE`](LICENSE).
-
-## Similar tools
-
-The problem is known, and coding agents already have reset commands: Claude Code has `/clear` (also `/new`) for an empty context and `/compact` for a summary; Codex has `/new`, `/clear`, and `/compact`. There are also agent skills for context reset and token optimization.
-
-This skill is different in one way: it is for normal AI chats like ChatGPT, in the **same chat**, question by question. `//new` changes the subject, no sign continues normally, `//keep` holds your facts, and `//sum` gives a short summary for a new chat. It does not wipe the session or start a new conversation.
+[Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)

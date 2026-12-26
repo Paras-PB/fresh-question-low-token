@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Grouped notebook code in `src/`, tools in `scripts/` and guides in `docs/`. Open `index.html` from the project root as before.
+
 ## 2.0.0 — 2026-12-26
 
 - Added Question Book with numbered questions, out-of-order study, saved answers, follow-ups and return navigation.

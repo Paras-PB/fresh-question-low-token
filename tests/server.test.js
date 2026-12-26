@@ -2,7 +2,7 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const {Readable}=require('node:stream');
-const {createServer}=require('../server');
+const {createServer}=require('../src/server');
 const valid={thread:[{question:'Test',answer:''}],keep:{style:'simple'}};
 async function simulate({url='/answer',method='POST',origin='http://127.0.0.1:4173',host='127.0.0.1:4173',key='test',data=valid,send=()=>{throw Error('No external calls');}}={}){
   const req=Object.assign(Readable.from([JSON.stringify(data)]),{url,method,headers:{origin,host,'content-type':'application/json'},socket:{localPort:4173}});
@@ -31,3 +31,17 @@ for(const [name,params,code] of [
   ['unsupported file',{url:'/server.js',method:'GET'},404],['page',{url:'/',method:'GET'},200],
   ['script',{url:'/core.js',method:'GET'},200],['status',{url:'/status',method:'GET'},200]
 ]) test(name,async()=>assert.equal((await simulate(params)).code,code));
+
+test('the server and offline page load the same notebook assets',async()=>{
+  const fs=require('node:fs');
+  const page=await simulate({url:'/',method:'GET'});
+  assert.equal(page.body,fs.readFileSync('index.html','utf8'));
+  const paths=[...page.body.matchAll(/<(?:script|link)\b[^>]*\b(?:src|href)="([^"]+)"/g)].map(m=>m[1]);
+  assert.deepEqual(paths,['src/style.css','src/core.js','src/app.js']);
+  for (const file of paths) {
+    const response=await simulate({url:'/'+file,method:'GET'});
+    assert.equal(response.code,200);
+    assert.equal(response.body,fs.readFileSync(file,'utf8'));
+  }
+  assert.equal((await simulate({url:'/src/server.js',method:'GET'})).code,404);
+});

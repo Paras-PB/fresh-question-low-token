@@ -3,7 +3,12 @@ const http = require('node:http');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const {request} = require('./core');
-const files = {'/':'index.html','/app.js':'app.js','/core.js':'core.js','/style.css':'style.css'};
+const files = {
+  '/':'../index.html',
+  '/src/app.js':'app.js', '/src/core.js':'core.js', '/src/style.css':'style.css',
+  // Allow previously cached versions of index.html to load their original paths.
+  '/app.js':'app.js', '/core.js':'core.js', '/style.css':'style.css'
+};
 const mime = {html:'text/html',js:'text/javascript',css:'text/css'};
 
 function createServer({key=process.env.OPENAI_API_KEY, model=process.env.OPENAI_MODEL || 'gpt-5-mini', send=fetch}={}) {

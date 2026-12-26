@@ -16,4 +16,4 @@ Recognize //new, //keep and //sum only at character one, case-insensitive, follo
 Avoid recaps. These are conversation instructions. Do not promise history deletion or guaranteed token savings.
 ~~~
 
-A plain chat replies at the bottom. Open [Question Book](index.html) locally for explanations directly under the original solution.
+A plain chat replies at the bottom. Open [Question Book](../index.html) locally for explanations directly under the original solution.

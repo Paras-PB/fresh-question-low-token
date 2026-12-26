@@ -21,7 +21,7 @@ function open(storage=new Map()){
   const $=id=>ids[id]||ids.thread.find(node=>node.id===id);
   const sandbox=vm.createContext({location:{hostname:''},window:{scrollTo(){}},document:{getElementById:$,createElement:()=>new Element()},
     localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)}});
-  for (const file of ['core.js','app.js']) vm.runInContext(fs.readFileSync(file,'utf8'),sandbox,{filename:file});
+  for (const file of ['src/core.js','src/app.js']) vm.runInContext(fs.readFileSync(file,'utf8'),sandbox,{filename:file});
   return {$,storage,select:i=>$('numbers').children[i-1].onclick(),ask:text=>{$('question').value=text;$('ask').requestSubmit();},
     answer:text=>{$('answer').value=text;$('pending').requestSubmit();}};
 }

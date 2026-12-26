@@ -1,5 +1,5 @@
 'use strict';
-const N=require('./core');
+const N=require('../src/core');
 const book=N.empty();
 const order=[1,2,3,6,7,8];
 for (const id of order) {

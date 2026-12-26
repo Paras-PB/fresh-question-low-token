@@ -52,6 +52,12 @@ textarea{display:block;resize:vertical;background:white;border-color:#c9d2ca}
 dialog{width:min(570px,94%);max-height:88vh}
 dialog::backdrop{background:#0d241e66}
 .close{float:right}
+#guide details{border-top:1px solid var(--line);padding:13px 0}
+#guide summary{color:var(--green);font-weight:600;cursor:pointer}
+#guide details[open] summary{margin-bottom:10px}
+#guide li{margin:8px 0}
+#guide ol,#guide ul{padding-left:22px}
+#guide code{background:var(--wash);padding:1px 4px;border-radius:4px;font-size:.9em}
 #copy{margin-top:14px}
 @media(max-width:800px){
 header{height:62px}.brand{font-size:21px;gap:7px}#save{display:none}

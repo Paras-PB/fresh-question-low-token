@@ -37,14 +37,52 @@
 </main>
 <dialog id="guide"><form method="dialog"><button class="close">Close</button></form>
 <h2>Using Question Book</h2>
-<p>Choose <b>My questions</b> for a blank notebook. Pick any number. You can leave gaps and come back later.</p>
-<p>In an empty slot, type a question. In a filled slot, type a follow-up. From Q8, try <b>Explain step 2 of Q2</b>. Click the return button to get back to Q8.</p>
-<p>Use <b>Copy prompt</b> and paste it into a fresh AI chat, then save the reply here. You can also type your own answer. The algebra example includes a prepared explanation for step 2 of Q2.</p>
-<p>With a configured local server, <b>Ask AI</b> sends only this question’s thread and preferences to the OpenAI API. Usage can incur charges.</p>
-<h3>Shortcuts</h3>
-<p><b>//new Q6: …</b> starts an unused number. <b>//new</b> opens a fresh slot. <b>Q2:</b> followed by text targets Q2. <b>//sum Q2</b> gives a brief extract.</p>
-<p><b>//keep language=Hindi</b> sets a preference. Use <b>//keep remove language</b> or <b>//keep clear</b> to remove it. No secrets, please.</p>
-<p>Notes stay in this browser’s local storage. Anyone with access to this browser profile can read them. Clearing browser data deletes your notes.</p>
+<p>Each number has its own conversation. Pick any question to see its answer and follow-ups together.</p>
+<details open>
+  <summary>Try Q2 from Q8</summary>
+  <ol>
+    <li>Choose <b>Algebra example</b> and select Q8.</li>
+    <li>Click <b>Explain step 2 of Q2</b>. A prepared explanation appears below the original Q2 solution.</li>
+    <li>Click <b>Back to Q8</b>. The answer to Q8 stays the same.</li>
+  </ol>
+  <p>The example shortcut appears only before the first Q2 follow-up. You can always select Q2 directly.</p>
+</details>
+<details>
+  <summary>Start your own notebook</summary>
+  <ol>
+    <li>Select <b>My questions</b>. Pick Q1, enter your question and click <b>Add question</b>.</li>
+    <li>Write or paste the solution and click <b>Save answer</b>. Keep the step numbers if you plan to ask about them.</li>
+    <li>Repeat for Q2, Q3, Q6, Q7 and Q8. Skip any numbers you want.</li>
+    <li>From Q8, type <code>Q2: Explain step 2</code> and click <b>Add follow-up</b>. Save the explanation in Q2, then click <b>Back to Q8</b>.</li>
+  </ol>
+</details>
+<details>
+  <summary>Get an answer with copy and paste</summary>
+  <p>Click <b>Copy prompt</b> on a pending question. Paste into a fresh AI chat. Copy the response back to the notebook and click <b>Save answer</b>.</p>
+  <p>Only the selected thread and kept preferences go into the prompt. Offline mode does not generate replies. To import an existing conversation, paste each question and answer into its own slot.</p>
+</details>
+<details>
+  <summary>Use commands and preferences</summary>
+  <p>Enter one command at the start of a question or follow-up box.</p>
+  <ul>
+    <li><code>//new Q6: What is a stack?</code> starts an empty Q6. Use <code>//new</code> alone for a new slot.</li>
+    <li><code>Q2</code> opens Q2. <code>Q2: Why divide by 3?</code> continues it. Leave out <code>//new</code> when asking about an earlier solution.</li>
+    <li><code>//sum Q2</code> shows a three-line extract without leaving the current question.</li>
+    <li>Try <code>//keep language=Hindi</code>, <code>//keep level=beginner</code>, <code>//keep style=simple</code> or <code>//keep format=step by step</code>. The latest value in each category wins.</li>
+    <li><code>//keep remove language</code> removes one preference. <code>//keep clear</code> clears all preferences.</li>
+  </ul>
+</details>
+<details>
+  <summary>Enable automatic AI answers</summary>
+  <p>Use the full project with Node.js 22 or later. Set <code>OPENAI_API_KEY</code> in the server’s environment, run <code>npm start</code> from the project folder and open <code>http://127.0.0.1:4173/</code>. See GUIDE.md for terminal instructions.</p>
+  <p>Click <b>Ask AI</b> on a pending question to send its thread and preferences to the OpenAI API. Charges may apply. Never enter a key into the notebook.</p>
+</details>
+<details>
+  <summary>Find saved work and fix common problems</summary>
+  <p>Use the same notebook, browser profile and file or server address. Saved answers use local browser storage. Drafts can disappear on reload. Keep a separate copy of important notes.</p>
+  <p>If a follow-up box is missing, finish the pending answer or choose <b>Edit question</b>. A failed AI request can be retried or answered manually.</p>
+  <p><b>Reset notebook</b> erases changes to the selected notebook. Clearing browser data can remove both notebooks.</p>
+</details>
 </dialog>
 <dialog id="output"><form method="dialog"><button class="close">Close</button></form><h2 id="outTitle"></h2><textarea id="result" rows="10" readonly aria-label="Text to copy"></textarea><button class="primary" id="copy">Copy text</button></dialog>
 </body></html>

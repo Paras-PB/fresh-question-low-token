@@ -1,8 +1,12 @@
 # Fresh Question, Low Token
 
+**[Read the step-by-step user guide](GUIDE.md)** · [Q2 from Q8 walkthrough](GUIDE.md#study-out-of-order) · [Commands](GUIDE.md#commands) · [Set up AI answers](GUIDE.md#automatic-answers) · [Troubleshooting](GUIDE.md#troubleshooting)
+
 A study notebook and a chat prompt for switching between numbered questions. Start Q1, Q2, Q3, Q6, Q7 and Q8 in any order. Ask about step 2 of Q2 from Q8. **Question Book puts the explanation beneath Q2’s answer** and keeps Q8 intact.
 
 ## Try it in a minute
+
+For a first run, use the included algebra example. For a blank study notebook, switch to **My questions**. The **How to use** button opens the guide inside the notebook, including when you are offline.
 
 1. Download the repository ZIP from **Code → Download ZIP**. Extract it and open **index.html** in a browser. Keep the other files beside it.
 2. In **Algebra example**, Q8 is selected. Click **Explain step 2 of Q2**. The prepared explanation appears under Q2. Click **Back to Q8**.

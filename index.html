@@ -21,10 +21,13 @@
     <div class="progress"><span id="count"></span><progress id="bar"></progress></div>
     <nav aria-label="Questions" id="numbers"></nav>
     <button class="wide" id="add">＋ Add a question</button>
+    <button class="wide" id="export">Export notebook</button>
+    <button class="wide" id="import">Import notebook</button>
+    <input type="file" id="file" accept=".json" hidden>
     <button class="wide plain" id="reset">Reset notebook</button>
   </aside>
   <section id="page">
-    <div class="top"><span id="tag"></span><div><button id="back" hidden></button> <button id="sum">Summarize</button></div></div>
+    <div class="top"><span id="tag"></span><div><button id="back" hidden></button> <button id="sum">Summarize</button> <button id="remove">Delete question</button></div></div>
     <div id="thread"></div>
     <form id="ask">
       <label id="where" for="question"></label>
@@ -79,7 +82,7 @@
 </details>
 <details>
   <summary>Find saved work and fix common problems</summary>
-  <p>Use the same notebook, browser profile and file or server address. Saved answers use local browser storage. Drafts can disappear on reload. Keep a separate copy of important notes.</p>
+  <p>Use the same notebook, browser profile and file or server address. Saved answers use local browser storage. Drafts can disappear on reload. Use <b>Export notebook</b> to back up important notes and <b>Import notebook</b> to restore them.</p>
   <p>If a follow-up box is missing, finish the pending answer or choose <b>Edit question</b>. A failed AI request can be retried or answered manually.</p>
   <p><b>Reset notebook</b> erases changes to the selected notebook. Clearing browser data can remove both notebooks.</p>
 </details>

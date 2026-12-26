@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Follow-ups such as `Step 2 of Q2?` now reach Q2.
+- Added bold and code formatting, notebook export and import, and deleting one question.
 - Grouped notebook code in `src/`, tools in `scripts/` and guides in `docs/`. Open `index.html` from the project root as before.
 
 ## 2.0.0 — 2026-12-26

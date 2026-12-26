@@ -73,12 +73,18 @@ const Notebook = (() => {
     let id = numbered ? idFor(numbered[1]) : fresh ? nextId(book) : book.active ?? nextId(book);
     let question = numbered ? text.slice(numbered[0].length).trim() : text;
     if (fresh && book.threads[id]) problem('Q'+id+' already exists. Omit //new to follow up, or choose an empty number.');
-    if (!fresh && !numbered && /^(?:explain|clarify|review|show|expand|help|why|how|what|can you|please)\b/i.test(text)) {
-      const refs = [...new Set([...text.matchAll(/\bq(?:uestion)?\s*(\d+)\b/gi)].map(m=>idFor(m[1])))];
+    const asksStep = /\bstep\s*\d+\s*(?:of|in|from)\s*q(?:uestion)?\s*\d+/i.test(text);
+    const asksHelp = /^(?:explain|clarify|review|show|expand|help|why|how|what|can you|please)\b/i.test(text);
+    if (!fresh && !numbered && (asksStep || asksHelp)) {
+      const refs = [];
+      for (const match of text.matchAll(/\bq(?:uestion)?\s*(\d+)\b/gi)) {
+        const n = idFor(match[1]);
+        if (!refs.includes(n)) refs.push(n);
+      }
       if (refs.length > 1) problem('Choose one question at a time.');
       if (refs.length) {
-        id = refs[0];
-        if (!book.threads[id]) problem('Q'+id+' has no answer yet. Open it and add the question first.');
+        if (book.threads[refs[0]]) id = refs[0];
+        else if (asksStep) problem('Q'+refs[0]+' has no answer yet. Open it and add the question first.');
       }
     }
     if (!question) return {kind:'select',id};
@@ -119,6 +125,30 @@ const Notebook = (() => {
     const packet = request(thread,keep);
     return packet.instructions+'\n\n'+packet.input.map(m=>m.role+': '+m.content).join('\n\n');
   }
-  return {instructions,choices,empty,parse,preference,summary,route,apply,respond,request,prompt};
+  // Rebuild an imported notebook, keeping only known fields.
+  function restore(raw) {
+    let data;
+    try { data = JSON.parse(raw); } catch { problem('That is not a notebook file.'); }
+    if (!data?.threads || typeof data.threads !== 'object') problem('That is not a notebook file.');
+    const book = {...empty(), size:10};
+    for (const [key, turns] of Object.entries(data.threads)) {
+      const id = idFor(key);
+      if (!Array.isArray(turns) || !turns.length) problem('That file has a damaged question.');
+      book.threads[id] = [];
+      for (const turn of turns) {
+        if (typeof turn?.question !== 'string' || typeof turn.answer !== 'string') problem('That file has a damaged question.');
+        const copy = {question:turn.question, answer:turn.answer};
+        if (typeof turn.source === 'string') copy.source = turn.source;
+        book.threads[id].push(copy);
+      }
+      book.size = Math.max(book.size, id);
+    }
+    for (const [key, value] of Object.entries(data.keep || {})) {
+      if (Object.hasOwn(choices,key) && choices[key].includes(value)) book.keep[key] = value;
+    }
+    book.active = Object.hasOwn(book.threads, data.active) ? Number(data.active) : 1;
+    return book;
+  }
+  return {restore,instructions,choices,empty,parse,preference,summary,route,apply,respond,request,prompt};
 })();
 if (typeof module !== 'undefined') module.exports = Notebook;

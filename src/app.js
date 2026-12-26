@@ -13,6 +13,16 @@ const button = (label, action, cls) => {
   return node;
 };
 const explanation = 'After step 1, 3x = 15. The 3 multiplies x, so divide both sides by 3 to undo that multiplication. On the left, 3x ÷ 3 = x. On the right, 15 ÷ 3 = 5. So x = 5. Check it by substituting 5 into the original equation. 3 × 5 + 6 = 21.';
+// Shows **bold** and `code`. Text is never treated as HTML.
+function format(text) {
+  const box = create('div','','answer');
+  for (const part of text.split(/((?<![\w)])\*\*(?![\s*])[^\n]*?[^\s*]\*\*(?!\w)|`[^`\n]+`)/)) {
+    if (part.startsWith('**') && part.endsWith('**') && part.length>4) box.append(create('strong',part.slice(2,-2)));
+    else if (part.startsWith('`') && part.endsWith('`') && part.length>2) box.append(create('code',part.slice(1,-1)));
+    else if (part) box.append(create('span',part));
+  }
+  return box;
+}
 function initial(sample) {
   const book = {...Notebook.empty(),active:1,size:10};
   if (sample) {
@@ -163,6 +173,7 @@ function render(){
   $('back').textContent='← Back to Q'+previous;
   $('tag').textContent='Question '+id+' / '+book.size;
   $('sum').disabled=!thread.length;
+  $('remove').disabled=!thread.length;
   const area=$('thread');
   area.replaceChildren();
   if (!thread.length) {
@@ -173,7 +184,7 @@ function render(){
     if (index) block.append(create('small','Follow-up '+index));
     block.append(create(index?'h3':'h1',turn.question));
     if (turn.answer) {
-      block.append(create('div',turn.answer,'answer'));
+      block.append(format(turn.answer));
       if (turn.source) block.append(create('small',turn.source));
     } else editor(block,id,turn,thread);
     area.append(block);
@@ -196,7 +207,7 @@ function render(){
   $('book').disabled=busy;
   if (busy) document.querySelectorAll('main button,main textarea').forEach(n=>n.disabled=true);
   else {
-    for (const el of [$('question'),$('send'),$('reset'),$('back')]) el.disabled=false;
+    for (const el of [$('question'),$('send'),$('reset'),$('back'),$('export'),$('import')]) el.disabled=false;
   }
 }
 $('ask').onsubmit=e=>{
@@ -207,6 +218,33 @@ $('book').onchange=()=>{load();save();};
 $('add').onclick=()=>navigate(book.size+1);
 $('back').onclick=()=>navigate(previous);
 $('sum').onclick=()=>show('Q'+book.active+' summary',Notebook.summary(book.threads[book.active]));
+$('remove').onclick=()=>{
+  if (!confirm('Delete Q'+book.active+' and its follow-ups?')) return;
+  delete book.threads[book.active];
+  drafts.delete(key+':q:'+book.active);
+  drafts.delete(key+':a:'+book.active);
+  save(); render();
+};
+$('export').onclick=()=>{
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(book,null,2)],{type:'application/json'}));
+  link.download='question-book.json';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+$('import').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+  const file=$('file').files[0];
+  if (!file) return;
+  try {
+    const next=Notebook.restore(await file.text());
+    if (confirm('Replace this notebook with the imported one?')) {
+      for (const k of drafts.keys()) if (k.startsWith(key+':')) drafts.delete(k);
+      book=next; previous=null; save(); render(); note('Imported.');
+    }
+  } catch (err) { note(err.message); }
+  $('file').value='';
+};
 $('help').onclick=()=>$('guide').showModal();
 $('reset').onclick=()=>{
   if (!confirm('Reset this notebook and erase all its saved changes?')) return;

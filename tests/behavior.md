@@ -1,6 +1,6 @@
 # Model and interface checks
 
-Run the same scenarios separately with the [prompt](../prompt.md) and [skill](../SKILL.md). Record model, date, inputs and actual replies. Restart between scenarios. The automated suite checks deterministic routing and request contents. It cannot prove model compliance.
+Run the same scenarios separately with the [prompt](../docs/prompt.md) and [skill](../SKILL.md). Record model, date, inputs and actual replies. Restart between scenarios. The automated suite checks deterministic routing and request contents. It cannot prove model compliance.
 
 | Scenario | Input sequence | Expected |
 |---|---|---|

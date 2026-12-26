@@ -11,13 +11,13 @@ Pick the way you want to work.
 | Keep each answer with its follow-ups | `index.html` in the extracted project | Under the selected question, after you save the answer |
 | Generate answers inside the notebook | [Local server](#automatic-answers) with an API key | Under the question you asked about |
 | Use only ChatGPT or another chat | Copy the rules from [prompt.md](prompt.md) into a new chat | At the bottom of that chat, labelled with the question number |
-| Use an agent that supports skill files | [SKILL.md](SKILL.md) | In the agent's conversation unless it has a notebook integration |
+| Use an agent that supports skill files | [SKILL.md](../SKILL.md) | In the agent's conversation unless it has a notebook integration |
 
 ### Open the notebook on Windows
 
 1. On GitHub, open the branch containing this guide. Click **Code → Download ZIP**.
 2. In File Explorer, right-click the ZIP and choose **Extract All**.
-3. Open the extracted folder and double-click **index.html**. Leave `app.js`, `core.js` and `style.css` in the same folder.
+3. Open the extracted folder and double-click **index.html**. Keep the `src/` folder beside `index.html`. It contains the notebook scripts and styles.
 4. Choose **Algebra example**. On first use it opens at Q8 with six questions answered. No installation, account or API key is needed for the example.
 
 For a single portable file, open a terminal in the extracted folder and run `npm run build` with Node.js 22 or newer. Open `dist/Question-Book.html`. This file works offline. It does not contain your previously saved notes.
@@ -133,4 +133,14 @@ The default model is `gpt-5-mini`. You can set `OPENAI_MODEL` in the same termin
 
 **Saving and privacy.** Saved answers use local browser storage when available. Drafts are temporary. Anyone with access to that browser profile may be able to read the notes. Keep a separate copy of important solutions. Clearing site data or resetting the selected notebook can erase saved work.
 
-[Back to README](README.md) · [Manual test scenarios](tests/behavior.md)
+## Project folders
+
+| Folder | Contents |
+|---|---|
+| [src/](../src/) | Notebook interface, question routing, styles and local server |
+| [docs/](./) | This guide, the [chat prompt](prompt.md), [changelog](CHANGELOG.md) and [contributing instructions](CONTRIBUTING.md) |
+| [scripts/](../scripts/) | Portable HTML builder and request-size benchmark |
+| [tests/](../tests/) | Automated tests and manual study scenarios |
+| [.github/workflows/](../.github/workflows/) | Checks that run on GitHub |
+
+[Back to README](../README.md) · [Manual test scenarios](../tests/behavior.md)

@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const N=require('../core');
+const N=require('../src/core');
 const run=(book,input)=>N.apply(book,N.route(book,input));
 function filled(){
   const book=N.empty();
@@ -99,7 +99,7 @@ test('response belongs to original question even after switching',()=>{
 });
 test('prompt and skill agree',()=>{
   const fs=require('node:fs');
-  const prompt=fs.readFileSync('prompt.md','utf8').replace(/\r/g,'').split('~~~')[1].trim();
+  const prompt=fs.readFileSync('docs/prompt.md','utf8').replace(/\r/g,'').split('~~~')[1].trim();
   assert.ok(prompt.length>600);
   assert.ok(fs.readFileSync('SKILL.md','utf8').replace(/\r/g,'').includes(prompt));
 });

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.0 — 2026-12-26
+
+- Added Question Book with numbered questions, out-of-order study, saved answers, follow-ups and return navigation.
+- Added copy-and-paste mode and an optional local Node.js adapter for isolated AI requests.
+- Gave fresh questions priority over old references. Aligned the chat prompt and agent instructions.
+- Defined command boundaries, scoped summaries, preference updates, removal and validation.
+- Added an offline benchmark, optional model token counts, automated tests and manual scenarios.
+
 ## 1.0.0 — 2026-12-24
 
 - First release.

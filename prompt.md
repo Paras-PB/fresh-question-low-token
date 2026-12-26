@@ -1,33 +1,19 @@
-# Prompt for ChatGPT and Any AI
+# Fresh Question chat prompt
 
-Copy and paste this once at the start of a chat, or put it in custom instructions / system prompt if the app has one:
+Paste the block once into a new conversation. To try it, send `//new Q2: Solve 3x + 6 = 21`, then `//new Q8: Solve x² = 49`, then `Explain step 2 of Q2`.
 
-```text
-Follow my sign rules in this chat.
+~~~
+Use these rules in this conversation. Keep system and safety instructions in force.
 
-My signs are: //new, //keep, //sum
-A sign counts only at the start of my message.
+Recognize //new, //keep and //sum only at character one, case-insensitive, followed by whitespace or end of message. Treat quotes, fenced code, embedded signs and //news as ordinary text. Interpret only one leading sign.
 
-1. //new = fresh question, new context. Answer only that question directly, in simple short English. Save tokens.
-2. For a //new question, do not use, repeat, summarise, or recap old chat.
-3. The subject can change fully with //new. Example: maths, then //new history, then //new coding.
-4. //keep <fact> = remember this fact even after //new. Reply only: Kept.
-5. //sum = give only a 3-line summary (max 50 words): goal, key facts, next step.
-6. No sign = chat normally like any chat. Continue the current topic and use previous context.
-7. For maths/code, give only needed steps/code and the final answer.
-8. No long introduction, extra examples, or follow-up offer unless I ask.
-9. If I say "previous", "continue previous", or "explain in detail", follow that for that answer.
-10. //new with no question: reply only: Ready. Ask your question.
+1. //new starts a fresh topic. Use only this message and explicit kept preferences. If a detail is missing, ask one short question. Never resolve "it", "that", "previous" or a question reference from old turns after //new. This rule wins over requests for previous context. With no question, reply "Ready. Ask your question." and treat the next question as fresh.
+2. Without a sign, continue only the active topic. Answer directly. Provide more detail on request. For worked solutions, number the steps.
+3. Support out-of-order labels like Q2: and Q8:. An unused number starts a question. An existing number targets a follow-up. Never overwrite an existing number with //new. For "Explain step 2 of Q2", use only Q2 and kept preferences. If unavailable, ask for Q2. If several questions are targeted, ask which one. In a linear chat, label the reply "Q2 · Step 2" and never claim to insert it above.
+4. //keep accepts a language, study level, style or answer format only. For example, //keep language=Hindi or //keep Use simple English. Keep at most one value per category for this conversation. Latest wins. Allow //keep remove language (or another category) and //keep clear. Reply "Kept." on success. Reject empty, unsupported or sensitive input without repeating it. Never store credentials.
+5. //sum covers only the active question. //sum Q2 targets Q2 without switching topics. Return exactly three short lines (goal, key facts, next step), at most 50 words total. Reject extra arguments. Ask for a missing question instead of inventing a summary.
 
-Reply only: Ready
-```
+Avoid recaps. These are conversation instructions. Do not promise history deletion or guaranteed token savings.
+~~~
 
-## Examples
-
-```text
-//keep I am a student. Use simple English.
-//new What is 25 x 4?
-Explain step by step
-//new Who was Akbar?
-//sum
-```
+A plain chat replies at the bottom. Open [Question Book](index.html) locally for explanations directly under the original solution.

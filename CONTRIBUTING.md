@@ -1,12 +1,8 @@
 # Contributing
 
-Keep it simple. This skill has one job: change context in the same chat with a sign, and save tokens.
+Keep the three signs small. Prefer numbered questions and explicit references over new commands.
 
-Good changes:
-- A clearer example
-- A real edge case, with a test in `tests/behavior.md`
-- A shorter, clearer rule
-
-Please do not add many new signs. One main sign (`//new`) and two helpers (`//keep`, `//sum`) is the design. A new sign needs a strong reason.
-
-Before you suggest a change, test it: one message with the sign, one without.
+1. Add a regression test in tests/ before changing a rule. Update both prompt.md and SKILL.md together.
+2. Run npm test and npm run bench with Node.js 22 or later. Never commit an API key or private transcript.
+3. Follow [the manual checks](tests/behavior.md) for the paths affected. Record the model and actual results for prompt changes.
+4. Keep the offline interface usable by opening index.html directly. Preserve the original answer, thread order and unrelated questions.
